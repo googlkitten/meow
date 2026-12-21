@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cool Cat</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐱</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Meet the cool cat</h1>
+
+      <button class="cat-button" id="catButton" type="button" aria-label="White cat. Click to meow">
+        <span class="cat" aria-hidden="true">
+          <span class="ear ear-left"></span>
+          <span class="ear ear-right"></span>
+          <span class="face">
+            <span class="eye eye-left"></span>
+            <span class="eye eye-right"></span>
+            <span class="nose"></span>
+            <span class="mouth"></span>
+          </span>
+          <span class="body">
+            <span class="paw paw-left"></span>
+            <span class="paw paw-right"></span>
+          </span>
+          <span class="tail"></span>
+          <span class="sunglasses" id="sunglasses">
+            <span class="lens lens-left"></span>
+            <span class="lens lens-right"></span>
+            <span class="bridge"></span>
+            <span class="temple temple-left"></span>
+            <span class="temple temple-right"></span>
+          </span>
+        </span>
+      </button>
+
+      <label class="checkbox-label" for="sunglassesToggle">
+        <input type="checkbox" id="sunglassesToggle" />
+        <span>Put sunglasses</span>
+      </label>
+
+      <p class="status" id="status" aria-live="polite"></p>
+    </main>
+
+    <script src="script.js?v=4"></script>
+  </body>
+</html>

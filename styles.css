@@ -1,0 +1,365 @@
+:root {
+  color: #252238;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f7dff0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.75) 0 8%, transparent 9%),
+    radial-gradient(circle at 82% 70%, rgba(255, 255, 255, 0.55) 0 11%, transparent 12%),
+    linear-gradient(135deg, #fce4f3, #d9efff);
+}
+
+.app {
+  width: min(92vw, 560px);
+  text-align: center;
+  padding: 32px 20px;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 8vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.cat-button {
+  width: 320px;
+  max-width: 82vw;
+  aspect-ratio: 1;
+  margin: 0 auto 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 18px 45px rgba(95, 70, 130, 0.16);
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cat-button:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 0 24px 52px rgba(95, 70, 130, 0.22);
+}
+
+.cat-button:active,
+.cat-button.is-meowing {
+  transform: translateY(2px) scale(0.97);
+}
+
+.cat-button:focus-visible,
+.checkbox-label input:focus-visible {
+  outline: 4px solid #7454b9;
+  outline-offset: 5px;
+}
+
+.cat {
+  position: relative;
+  display: block;
+  width: 240px;
+  height: 250px;
+  margin: 43px auto 0;
+}
+
+.face {
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  left: 37px;
+  width: 166px;
+  height: 146px;
+  border: 4px solid #c9c5d0;
+  border-radius: 48% 48% 44% 44%;
+  background: #fff;
+  box-shadow: inset -10px -8px 0 #f3f1f5;
+}
+
+.ear {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  width: 74px;
+  height: 82px;
+  border: 4px solid #c9c5d0;
+  background: #fff;
+}
+
+.ear::after {
+  content: "";
+  position: absolute;
+  width: 38px;
+  height: 44px;
+  border-radius: 70% 20% 60% 20%;
+  background: #f3bacd;
+  opacity: 0.7;
+}
+
+.ear-left {
+  left: 40px;
+  transform: rotate(-30deg);
+  border-radius: 18% 90% 20% 70%;
+}
+
+.ear-left::after {
+  left: 15px;
+  top: 17px;
+  transform: rotate(12deg);
+}
+
+.ear-right {
+  right: 40px;
+  transform: rotate(30deg);
+  border-radius: 90% 18% 70% 20%;
+}
+
+.ear-right::after {
+  right: 15px;
+  top: 17px;
+  transform: rotate(-12deg);
+}
+
+.eye {
+  position: absolute;
+  top: 57px;
+  width: 16px;
+  height: 23px;
+  border-radius: 50%;
+  background: #5d5169;
+  transition: height 100ms ease, top 100ms ease;
+}
+
+.eye::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 3px;
+  width: 5px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.eye-left {
+  left: 39px;
+}
+
+.eye-right {
+  right: 39px;
+}
+
+.nose {
+  position: absolute;
+  left: 72px;
+  top: 86px;
+  width: 17px;
+  height: 12px;
+  border-radius: 60% 60% 80% 80%;
+  background: #d48fa5;
+}
+
+.mouth {
+  position: absolute;
+  left: 77px;
+  top: 97px;
+  width: 7px;
+  height: 12px;
+  border-right: 3px solid #9a7d8c;
+  border-bottom: 3px solid #9a7d8c;
+  border-radius: 0 0 100% 0;
+  transition: height 100ms ease;
+}
+
+.cat-button.is-meowing .mouth {
+  height: 18px;
+  border-radius: 50%;
+  background: #c77f9c;
+  border: 3px solid #8d6175;
+  transform: translateX(-5px);
+}
+
+.body {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 48px;
+  width: 144px;
+  height: 103px;
+  border: 4px solid #c9c5d0;
+  border-radius: 48% 48% 36% 36%;
+  background: #fff;
+}
+
+.paw {
+  position: absolute;
+  bottom: -4px;
+  width: 53px;
+  height: 39px;
+  border: 4px solid #c9c5d0;
+  border-radius: 60% 60% 45% 45%;
+  background: #fff;
+}
+
+.paw-left {
+  left: 6px;
+}
+
+.paw-right {
+  right: 6px;
+}
+
+.tail {
+  position: absolute;
+  z-index: 0;
+  right: 8px;
+  bottom: 25px;
+  width: 95px;
+  height: 40px;
+  border: 18px solid #fff;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 100% 0 0;
+  filter: drop-shadow(4px 0 0 #c9c5d0);
+  transform-origin: 100% 100%;
+  transition: transform 150ms ease;
+}
+
+.cat-button:hover .tail,
+.cat-button.is-meowing .tail {
+  transform: rotate(8deg);
+}
+
+.sunglasses {
+  position: absolute;
+  z-index: 5;
+  top: 67px;
+  left: 51px;
+  width: 138px;
+  height: 48px;
+  opacity: 0;
+  transform: translateY(-24px) rotate(-4deg);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+
+.sunglasses.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(-4deg);
+}
+
+.lens {
+  position: absolute;
+  top: 0;
+  width: 58px;
+  height: 41px;
+  border: 5px solid #24212d;
+  border-radius: 8px 8px 22px 22px;
+  background: linear-gradient(135deg, #615b75 0 35%, #252333 36%);
+  box-shadow: inset 8px 5px 0 rgba(255, 255, 255, 0.12);
+}
+
+.lens-left {
+  left: 0;
+}
+
+.lens-right {
+  right: 0;
+}
+
+.bridge {
+  position: absolute;
+  top: 15px;
+  left: 55px;
+  width: 28px;
+  height: 7px;
+  border-radius: 7px;
+  background: #24212d;
+}
+
+.temple {
+  position: absolute;
+  top: 10px;
+  width: 22px;
+  height: 5px;
+  background: #24212d;
+}
+
+.temple-left {
+  left: -13px;
+  transform: rotate(-8deg);
+}
+
+.temple-right {
+  right: -13px;
+  transform: rotate(8deg);
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 2px solid #252238;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1.1rem;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 #252238;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+  user-select: none;
+}
+
+.checkbox-label:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #252238;
+}
+
+.checkbox-label input {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  accent-color: #7454b9;
+  cursor: pointer;
+}
+
+.status {
+  min-height: 24px;
+  margin: 14px 0 0;
+  color: #7454b9;
+  font-weight: 800;
+}
+
+@media (max-width: 390px) {
+  .app {
+    padding-inline: 10px;
+  }
+
+  .cat-button {
+    max-width: 88vw;
+  }
+
+  .cat {
+    transform: scale(0.92);
+    transform-origin: top center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
